@@ -122,6 +122,25 @@ the browser keeps your booking tokens per origin and the payment page redirects 
    provider would. The booking turns `confirmed`; **Cancel booking** shows any refund due.
 4. **My bookings** lists the bookings made from this browser (tokens are stored in `localStorage`).
 
+### Desktop app (Electron)
+
+`desktop/` wraps the same web UI in a desktop window. It needs Node.js, plus the setup above
+(PostgreSQL running, `uv sync`, migrations applied).
+
+```bash
+cd desktop
+npm install
+npm start
+npm test    # navigation rules
+```
+
+If an API is already running at `http://127.0.0.1:8000` the app uses it; otherwise it starts one
+with `uv run uvicorn` and stops it on quit. Set `BOOKING_URL` to use another address (it must
+match the API's `PUBLIC_BASE_URL`; a backend is only started for local addresses). Only the API's
+own pages load in the window; other `https` links open in your browser. The desktop app keeps its
+own "My bookings" list, separate from your browser's. It runs from this checkout; there is no
+packaged installer yet.
+
 Try the whole flow from the command line:
 
 ```bash
