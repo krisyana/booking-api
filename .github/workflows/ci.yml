@@ -34,3 +34,14 @@ jobs:
         env:
           DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/booking_api_test
       - run: uv run pytest
+
+  desktop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # The tests only use Node built-ins, so Electron does not need to be installed.
+      - run: npm test
+        working-directory: desktop
